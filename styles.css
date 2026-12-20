@@ -96,3 +96,18 @@ footer{padding:34px 0 19px;background:#132e27;color:#e6eee4}.footer-top{display:
 @media(max-width:1020px){.method-promise{grid-template-columns:.8fr 1.2fr}.method-promise-aside{grid-column:1/-1;flex-direction:row;align-items:center;padding:0;border:0}.prospett-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.prospett-step{min-height:200px}}
 @media(max-width:700px){.method-promise{grid-template-columns:1fr;gap:13px;padding:21px}.method-promise-count b{font-size:46px}.method-promise-aside{grid-column:auto;flex-direction:column;align-items:flex-start;gap:8px}.prospett-grid{gap:10px}.prospett-step{min-height:205px;padding:18px}.prospett-letter{width:48px;height:48px;margin-bottom:14px;font-size:28px}.prospett-index{top:19px;right:17px}.prospett-step h3{font-size:13px}.prospett-step p{font-size:10.5px}}
 @media(max-width:390px){.prospett-grid{grid-template-columns:1fr}.prospett-step{min-height:0;padding:18px}.prospett-step h3,.prospett-step p{max-width:100%}}
+
+.clients{padding:34px 0 30px;background:var(--paper);border-top:1px solid var(--line)}
+.clients-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.clients-heading h2{margin:0;font-size:22px;font-weight:650;letter-spacing:-.04em}
+.clients-controls{display:flex;gap:8px}
+.clients-controls[hidden]{display:none}
+.clients-controls button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.clients-controls button:hover{background:#eaf1e3}
+.clients-controls button:focus-visible,.client-logos:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.client-logos{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 28px)/3);gap:14px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;scroll-snap-type:x mandatory;list-style:none;margin:0;padding:0}
+.client-logos::-webkit-scrollbar{display:none}
+.client-logos li{display:grid;place-items:center;min-height:106px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff;scroll-snap-align:start}
+.client-logos img{display:block;width:min(100%,190px);height:58px;object-fit:contain}
+@media(max-width:700px){.client-logos{grid-auto-columns:calc((100% - 14px)/2)}.clients-heading h2{font-size:19px}.client-logos li{min-height:82px;padding:12px}}
+@media(prefers-reduced-motion:reduce){.client-logos{scroll-behavior:auto}}

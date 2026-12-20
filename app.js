@@ -15,6 +15,53 @@
     }));
   }
 
+  const clientLogos = document.querySelector('#client-logos');
+  const clientControls = document.querySelector('.clients-controls');
+  if (clientLogos && clientControls) {
+    clientControls.hidden = false;
+    const carousel = clientLogos.closest('.clients');
+    const playback = clientControls.querySelector('[data-client-playback]');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = reducedMotion.matches;
+    let touching = false;
+
+    function moveLogos(direction) {
+      const maxScroll = clientLogos.scrollWidth - clientLogos.clientWidth;
+      const position = clientLogos.scrollLeft;
+      const [firstLogo, secondLogo] = clientLogos.children;
+      const step = secondLogo.offsetLeft - firstLogo.offsetLeft;
+      if (direction > 0 && position >= maxScroll - 1) {
+        clientLogos.scrollTo({ left: 0, behavior: 'instant' });
+      } else if (direction < 0 && position <= 1) {
+        clientLogos.scrollTo({ left: maxScroll, behavior: 'instant' });
+      } else {
+        clientLogos.scrollTo({ left: position + direction * step });
+      }
+    }
+
+    function setPaused(value) {
+      paused = value;
+      playback.textContent = paused ? '▶' : 'Ⅱ';
+      playback.setAttribute('aria-label', paused ? 'Reproduzir carrossel' : 'Pausar carrossel');
+    }
+
+    setPaused(paused);
+    playback.addEventListener('click', () => setPaused(!paused));
+    reducedMotion.addEventListener('change', (event) => setPaused(event.matches));
+    clientControls.querySelectorAll('[data-client-direction]').forEach((button) => {
+      button.addEventListener('click', () => moveLogos(Number(button.dataset.clientDirection)));
+    });
+    clientLogos.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach((event) => {
+      clientLogos.addEventListener(event, () => { touching = false; }, { passive: true });
+    });
+    window.setInterval(() => {
+      if (!paused && !touching && !document.hidden && !carousel.matches(':hover, :focus-within')) {
+        moveLogos(1);
+      }
+    }, 3000);
+  }
+
   const stepCards = [...document.querySelectorAll('.step-card')];
   stepCards.forEach((card) => {
     const trigger = card.querySelector('.step-toggle');
